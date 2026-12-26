@@ -1,0 +1,24 @@
+# 构建产物与本机私有物：不入库
+build/
+.zig-local/
+.zig-global/
+tools/
+
+# 二进制
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.ilk
+*.dmp
+
+# 运行产物
+out/
+*.log
+*.tmp
+
+# 编辑器
+.vs/
+.vscode/
+.idea/
