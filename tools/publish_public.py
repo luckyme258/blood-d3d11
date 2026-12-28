@@ -56,6 +56,8 @@ ALLOW_DIRS = {
 PRIVATE_ONLY = {
     "docs/zh-CN/07-上游issue提交策略.md",   # upstream-issue submission strategy
     "docs/en/07-upstream-issue-strategy.md",  # its translation, if ever written
+    "docs/zh-CN/37-对外沟通记录.md",  # outbound communication ledger
+    "docs/en/37-outbound-communication-log.md",  # its translation, if ever written
 }
 
 # After scrubbing, the two doc indexes still list the private chapter. Rewrite that row so a
@@ -82,11 +84,19 @@ PUBLIC_EDITS = {
             "| 07 | `07-上游issue提交策略.md` | 要不要提 D3D11、怎么提、gate 与草稿骨架 |",
             "| 07 | （空号，暂不发布） | 原篇属内部沟通口径，只在私有仓；07 号不占位，留给后续公开文档 |",
         ),
+        (
+            '| 37 | `37-对外沟通记录.md` | 对外发言台账：先立人物表（仓主/提案人/评论者/我们/第三方仓）再落笔；逐条记谁在什么时间说了什么、我们怎么应；含 #8917 的数量错与人物错两次自纠 |',
+            '| 37 | （空号，暂不发布） | 原篇是内部沟通台账，只在私有仓；37 号不占位，留给后续公开文档 |',
+        ),
     ],
     "docs/en/README.md": [
         (
             "| 07 | `07-上游issue提交策略.md` | — | private-only |",
             "| 07 | — | — | slot free: the original is private-only, 07 is kept for a later public chapter |",
+        ),
+        (
+            '| 37 | `37-对外沟通记录.md` | — | private-only |',
+            '| 37 | — | — | slot free: the original is private-only, 37 is kept for a later public chapter |',
         ),
     ],
 }
