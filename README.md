@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # blood-d3d11
 
 A **D3D11 rendering backend** for [Blood](https://github.com/anomalyco/blood)'s `pkg/ui`, so the toolkit can run on machines that have no D3D12 driver.
@@ -55,3 +57,7 @@ The mirror is refreshed by running that script and committing the result. Conten
 ## License
 
 MIT — see `LICENSE`. Upstream Blood is MIT as well; files that originate there keep their original terms and are attributed in this repo's docs.
+
+---
+
+[简体中文版](README.zh-CN.md)
