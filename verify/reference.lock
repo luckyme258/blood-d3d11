@@ -52,9 +52,9 @@
     }
   ],
   "abi_record": {
-    "ui_win_h_prototypes": { "v0_0_23": 66, "v0_0_25": 81 },
+    "ui_win_h_prototypes": { "v0_0_23": 62, "v0_0_25": 81 },
     "ui_gpu_symbols": { "v0_0_23": 23, "v0_0_25": 27 },
-    "note": "measured during the v0.0.25 migration; see docs/zh-CN/33 and docs/en/33"
+    "note": "measured on the unpacked pkg/ui/win/ui_win.h of each tag (unique function declarations); 66 in earlier notes was our trimmed src copy; see docs/zh-CN/33 and docs/en/33"
   },
   "verified_at": "2026-12-28"
 }
