@@ -19,7 +19,7 @@ So this repo does not re-implement a GUI. It implements one interface: the `ui_g
 | `src/win/ui_win.h` | the contract this backend compiles against |
 | `tools/` | shader generation, the clang→`zig cc` shim, the backend port script, the CPU budget wrapper, this mirror's publisher |
 | `verify/` | ~48 probe programs — every number below was produced by one of them |
-| `docs/` | engineering notes and per-milestone verification reports, split by language: `docs/zh-CN/` (authoritative, Chinese) and `docs/en/` (English translation). Language policy and naming live in `docs/README.md`; start reading at `docs/en/35-project-overview.md` |
+| `docs/` | engineering notes and per-milestone verification reports, split by language: `docs/zh-CN/` (authoritative, Chinese) and `docs/en/` (English translation). Language policy and naming live in `docs/README.md`; start with `docs/en/00-`* (requirements and acceptance), then `01-`* / `02-`* / `08-`* (the first three verification reports), or the one-page `docs/en/35-project-overview.md` |
 
 Upstream source snapshots are **not** redistributed here; fetch them from upstream at the commit recorded in `docs/zh-CN/34-`*.
 
@@ -31,7 +31,7 @@ Upstream source snapshots are **not** redistributed here; fetch them from upstre
 - Text scenes are *not* byte-identical to v0.0.23, and that is expected: upstream moved text rasterisation to DirectWrite. Using the old hashes as a regression line produces false failures; the criteria used instead are size equality + pixel-difference distribution + zero structural diff.
 - Window-mode ClearType (real `HWND` swapchain → `Present` → DWM): **86.1 %** of inked pixels satisfy R≠B — subpixel colouring survives composition. The same probe with ClearType disabled reports **0.0 %**, so the criterion can actually fail.
 
-Exact numbers and the judgement ladder: `docs/zh-CN/33-`* (v0.0.25 migration), `docs/zh-CN/27-`* (ClearType dual atlas), `docs/zh-CN/32-`* (gallery integration), `docs/zh-CN/34-`* (how this mirror is produced). The English summary of all of it is `docs/en/35-project-overview.md`; `docs/en/26-`*, `27-`*, `28-`*, `31-`* and `33-`* are full translations (capacity, ClearType, build cost, VRAM ledger, migration), and the remaining documents are translated on a best-effort basis and tracked in `docs/en/README.md`.
+Exact numbers and the judgement ladder: `docs/zh-CN/33-`* (v0.0.25 migration), `docs/zh-CN/27-`* (ClearType dual atlas), `docs/zh-CN/32-`* (gallery integration), `docs/zh-CN/34-`* (how this mirror is produced). Ten documents currently have full English translations: `00-`*, `01-`*, `02-`*, `08-`* (requirements and the first criteria), `26-`*, `27-`*, `28-`*, `31-`* (atlas capacity, ClearType, build cost, VRAM ledger), `33-`* (migration) and `35-`* (overview). The remaining ones are translated on a best-effort basis and tracked in `docs/en/README.md`.
 
 ## Building
 
