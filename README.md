@@ -37,7 +37,11 @@ Exact numbers and the judgement ladder: `docs/zh-CN/33-`* (v0.0.25 migration), `
 
 ## Building
 
-You need a Blood toolchain (v0.0.25 or newer) and a C compiler it can invoke. On Windows without MSVC or the Windows SDK, `tools/bloodclang-setup.ps1` installs a small `.exe` shim that forwards the toolchain's `clang.exe` calls to `zig cc`, which carries its own LLVM front end and mingw runtime. Two things bite on old CPUs:
+You need a Blood toolchain (v0.0.25 or newer) and a C compiler it can invoke. On Windows without MSVC or the Windows SDK, `tools/bloodclang-setup.ps1` installs a small `.exe` shim that forwards the toolchain's `clang.exe` calls to `zig cc`, which carries its own LLVM front end and mingw runtime.
+
+**No MSVC build tools and no Windows SDK are installed on the machine that produced these numbers.** Every C compile goes through that shim to `zig cc`; the Blood toolchain itself is the official v0.0.25 binary, used as shipped. If you need one line for a thread: *built with `zig cc`; no MSVC, no Windows SDK.*
+
+Two things bite on old CPUs:
 
 - set `BLOOD_CPU=x86-64` — the default `-march=x86-64-v3` assumes AVX2 and dies with `0xc000001d` on pre-Haswell parts;
 - build one target at a time. On a 2-thread machine a single `blood build` already occupies half the CPU; starting a second build or a probe next to it is how you get a hard freeze.
@@ -56,7 +60,7 @@ The mirror is refreshed by running that script and committing the result. Conten
 
 ## License
 
-MIT — see `LICENSE`. Upstream Blood is MIT as well; files that originate there keep their original terms and are attributed in this repo's docs.
+MIT — see `LICENSE`. Upstream Blood is MIT as well; files that originate there keep their original terms and are attributed in `THIRD-PARTY-NOTICES.md`, which pins the reference revision and the exact files involved.
 
 ---
 

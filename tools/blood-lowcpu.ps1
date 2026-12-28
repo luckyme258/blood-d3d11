@@ -38,12 +38,23 @@ if (-not (Test-Path -LiteralPath $BloodExe)) {
     exit 2
 }
 
-# Toolchain env: every fresh PowerShell needs these four (see AGENTS.md 1.1).
+# Toolchain env: every fresh PowerShell needs these (see AGENTS.md 1.1).
 $env:BLOOD_CC  = '<clang-shim>'
 $env:BLOOD_CPU = 'x86-64'                          # never omit: -march=x86-64-v3 -> 0xc000001d
-if (-not $env:BLOOD_DB) { $env:BLOOD_DB = '<work>\.blooddb-p025' }
-if (-not $env:ZIG_LOCAL_CACHE_DIR)  { $env:ZIG_LOCAL_CACHE_DIR  = '<repo>\.zig-local' }
-if (-not $env:ZIG_GLOBAL_CACHE_DIR) { $env:ZIG_GLOBAL_CACHE_DIR = '<repo>\.zig-global' }
+# Caches and the Blood store live outside every checkout, on a separate disk.
+# Why: the per-checkout store plus the zig caches regrow at GB scale, and their
+# defaults land in the user profile (Blood) and inside the checkout (zig).
+# Nothing here depends on where the repos live.
+$CacheRoot = '<cache-root>'
+if (-not $env:BLOOD_CACHE_DIR)      { $env:BLOOD_CACHE_DIR      = Join-Path $CacheRoot 'blood-cache' }
+if (-not $env:BLOOD_DB)             { $env:BLOOD_DB             = Join-Path $CacheRoot 'blood-db' }
+if (-not $env:ZIG_LOCAL_CACHE_DIR)  { $env:ZIG_LOCAL_CACHE_DIR  = Join-Path $CacheRoot 'zig\local' }
+if (-not $env:ZIG_GLOBAL_CACHE_DIR) { $env:ZIG_GLOBAL_CACHE_DIR = Join-Path $CacheRoot 'zig\global' }
+
+# Blood creates its own cache dir, zig does not; make sure all four exist.
+foreach ($dir in @($env:BLOOD_CACHE_DIR, $env:BLOOD_DB, $env:ZIG_LOCAL_CACHE_DIR, $env:ZIG_GLOBAL_CACHE_DIR)) {
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+}
 
 # CPU ceiling: half the logical CPUs, minimum one.
 $logical = [Environment]::ProcessorCount
@@ -51,6 +62,7 @@ $cores   = [Math]::Max(1, [int][Math]::Floor($logical / 2))
 $mask    = [int]((1 -shl $cores) - 1)               # e.g. 1 core -> 1, 2 cores -> 3
 
 Write-Host ("[blood-lowcpu] exe={0}" -f $BloodExe)
+Write-Host ("[blood-lowcpu] cache={0} db={1}" -f $env:BLOOD_CACHE_DIR, $env:BLOOD_DB)
 Write-Host ("[blood-lowcpu] logical={0} pinned={1} mask=0x{2:x} prio=BelowNormal args={3}" -f `
     $logical, $cores, $mask, ($BloodArgs -join ' '))
 

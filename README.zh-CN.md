@@ -37,7 +37,11 @@
 
 ## 构建
 
-你需要一套 Blood 工具链（v0.0.25 或更新）和它能调用的 C 编译器。在没有 MSVC 或 Windows SDK 的 Windows 上，`tools/bloodclang-setup.ps1` 会装一个小 `.exe` 垫片，把工具链对 `clang.exe` 的调用转发给 `zig cc`，后者自带 LLVM 前端与 mingw 运行时。在老 CPU 上有两件事会咬人：
+你需要一套 Blood 工具链（v0.0.25 或更新）和它能调用的 C 编译器。在没有 MSVC 或 Windows SDK 的 Windows 上，`tools/bloodclang-setup.ps1` 会装一个小 `.exe` 垫片，把工具链对 `clang.exe` 的调用转发给 `zig cc`，后者自带 LLVM 前端与 mingw 运行时。
+
+**产出文中这些数字的机器上没有装 MSVC 构建工具，也没有装 Windows SDK。**所有 C 编译都经这个垫片交给 `zig cc`；Blood 工具链本身是官方 v0.0.25 二进制，按原样使用。对外引用一句话即可：*built with `zig cc`; no MSVC, no Windows SDK.*
+
+在老 CPU 上有两件事会咬人：
 
 - 设 `BLOOD_CPU=x86-64` —— 默认的 `-march=x86-64-v3` 假定有 AVX2，在 Haswell 之前的机器上会以 `0xc000001d` 死掉；
 - 一次只构建一个目标。两线程机器上单次 `blood build` 已经占掉一半 CPU；再起第二个构建或一个探针，就是硬冻结的来源。
@@ -56,4 +60,4 @@
 
 ## 许可
 
-MIT —— 见 `LICENSE`。上游 Blood 同样为 MIT；源自上游的文件保留其原始条款，并在本仓文档中标注出处。
+MIT —— 见 `LICENSE`。上游 Blood 同样为 MIT；源自上游的文件保留其原始条款；具体文件清单与参考版本固定在 `THIRD-PARTY-NOTICES.md`。

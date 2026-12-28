@@ -1,0 +1,60 @@
+{
+  "upstream": {
+    "repo": "anomalyco/blood",
+    "package": "pkg/ui",
+    "tag": "v0.0.25",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Anomaly"
+  },
+  "anchors": [
+    {
+      "file": "pkg/ui/package.blood",
+      "from": "\"win/d3d12_win.c\"",
+      "to": "\"win/d3d11_win.c\"",
+      "note": "c_sources entry of the win backend"
+    },
+    {
+      "file": "pkg/ui/package.blood",
+      "from": "\"d3d12\"",
+      "to": "\"d3d11\"",
+      "note": "libs entry of the win backend"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "pkg/ui/win/d3d11_win.c",
+      "source": "src/win/d3d11_win.c",
+      "bytes": 161346,
+      "sha256": "17445d2ab6ab80c855e278aa7347534e1df561e83023b87ee79de6fef546cede"
+    },
+    {
+      "path": "pkg/ui/win/shaders_sm5.h",
+      "source": "src/shaders_sm5.h",
+      "bytes": 604194,
+      "sha256": "0db40ea81cabea8a4604f7c87a25bf3e242c2357c217eb5aa024ae87c73bc788"
+    }
+  ],
+  "reference_headers": [
+    {
+      "path": "pkg/ui/win/ui_win.h",
+      "note": "upstream file, never replaced; hash of the v0.0.25 copy",
+      "bytes": 23540,
+      "sha256": "7d01578202286783b5b1e01985baa6aae0b431404cf627c2db815c0174f418c9"
+    }
+  ],
+  "local_headers": [
+    {
+      "path": "src/win/ui_win.h",
+      "note": "trimmed copy used to build verify/ programs",
+      "bytes": 16138,
+      "sha256": "5a9537917c5fb0e40a5969fdca927aa232e8c95a691c9e70da12fb61767722c7"
+    }
+  ],
+  "abi_record": {
+    "ui_win_h_prototypes": { "v0_0_23": 66, "v0_0_25": 81 },
+    "ui_gpu_symbols": { "v0_0_23": 23, "v0_0_25": 27 },
+    "note": "measured during the v0.0.25 migration; see docs/zh-CN/33 and docs/en/33"
+  },
+  "verified_at": "2026-12-28"
+}

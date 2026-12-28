@@ -7,7 +7,7 @@ paths leak. Run it, read the report, then copy the staging tree into the public 
 
 Allowlist (nothing else leaves the private repo):
     src/**, tools/**, verify/** (source only: .c .h .py .ps1 .md), docs/**/*.md,
-    LICENSE
+    LICENSE, THIRD-PARTY-NOTICES.md
 
 docs/ is split by language (zh-CN/ authoritative, en/ translation), both ship.
 Not synced on purpose: root README.md / AGENTS.md / .gitignore — the public repo owns its own
@@ -41,11 +41,11 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-ALLOW_EXACT = {"LICENSE"}
+ALLOW_EXACT = {"LICENSE", "THIRD-PARTY-NOTICES.md"}
 ALLOW_DIRS = {
     "src": (".c", ".h"),
     "tools": (".c", ".h", ".py", ".ps1", ".md"),
-    "verify": (".c", ".h", ".py", ".ps1", ".md"),
+    "verify": (".c", ".h", ".py", ".ps1", ".md", ".lock"),
     "docs": (".md",),
 }
 
@@ -61,6 +61,22 @@ PRIVATE_ONLY = {
 # After scrubbing, the two doc indexes still list the private chapter. Rewrite that row so a
 # public reader sees a reserved slot instead of a link to a file that is not there.
 PUBLIC_EDITS = {
+    # A local cache layout is ours, not the reader's: publish the script with the
+    # root turned back into a placeholder, the same way other machine paths are.
+    "tools/blood-lowcpu.ps1": [
+        (
+            "# Caches and the Blood store live on E:, outside every checkout. Why: D: is the\n"
+            "# small disk, and Blood's per-checkout store plus the zig caches regrow at GB\n"
+            "# scale; the default locations are the C: user profile (Blood) and the checkout\n"
+            "# itself (zig). Nothing here depends on where the repos live.\n"
+            "$CacheRoot = 'E:\\codes\\_caches'",
+            "# Caches and the Blood store live outside every checkout, on a separate disk.\n"
+            "# Why: the per-checkout store plus the zig caches regrow at GB scale, and their\n"
+            "# defaults land in the user profile (Blood) and inside the checkout (zig).\n"
+            "# Nothing here depends on where the repos live.\n"
+            "$CacheRoot = '<cache-root>'",
+        ),
+    ],
     "docs/zh-CN/README.md": [
         (
             "| 07 | `07-上游issue提交策略.md` | 要不要提 D3D11、怎么提、gate 与草稿骨架 |",
