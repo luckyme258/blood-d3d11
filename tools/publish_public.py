@@ -6,9 +6,10 @@ Why a script: the public mirror has to be reproducible. "Sync by hand" is how pr
 paths leak. Run it, read the report, then copy the staging tree into the public clone.
 
 Allowlist (nothing else leaves the private repo):
-    src/**, tools/**, verify/** (source only: .c .h .py .ps1 .md), docs/*.md,
+    src/**, tools/**, verify/** (source only: .c .h .py .ps1 .md), docs/**/*.md,
     LICENSE
 
+docs/ is split by language (zh-CN/ authoritative, en/ translation), both ship.
 Not synced on purpose: root README.md / AGENTS.md / .gitignore — the public repo owns its own
 outward-facing versions of those two, and the private copies are internal working rules.
 Never published: ref/ (upstream MIT snapshot, fetch it from upstream instead),

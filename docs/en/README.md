@@ -1,0 +1,63 @@
+# docs/en — English translations
+
+English translations of the engineering notes in `docs/zh-CN/`.
+
+## 1. Language policy
+
+`docs/zh-CN/` is the **single source of truth**: measured numbers, criteria and conclusions are only ever updated there. English files here are translations. **If the two disagree, the Chinese one wins** — a stale translation is a defect of the translation, not of the source.
+
+So: change technical content in `zh-CN/` first, then bring the matching `en/` file up to date. Pure wording edits may touch one side only, but say so in the commit message.
+
+## 2. File pairing
+
+The numeric prefix is the cross-language primary key: document `33` is `33-*` in both languages. Chinese files keep the Chinese title (easier to search locally); English files use an ASCII kebab-case slug (stable URLs, no encoding games on any platform).
+
+| ID | 中文（权威） | English | Status |
+| --- | --- | --- | --- |
+| — | `zh-CN/README.md` | `en/README.md` (this file) | index only |
+| 00 | `00-核心需求.md` | `00-core-requirements.md` | pending |
+| 01 | `01-验证报告.md` | `01-verification-report.md` | pending |
+| 02 | `02-验证报告-headless.md` | `02-verification-report-headless.md` | pending |
+| 03 | `03-后端接口清单.md` | `03-backend-interface-list.md` | pending |
+| 04 | `04-验证报告-swapchain.md` | `04-verification-report-swapchain.md` | pending |
+| 05 | `05-验证报告-后端冒烟与性能.md` | `05-verification-report-backend-smoke-and-performance.md` | pending |
+| 06 | `06-社区与性能情报.md` | `06-community-and-performance-intel.md` | pending |
+| 07 | `07-上游issue提交策略.md` | `07-upstream-issue-strategy.md` | pending |
+| 08 | `08-验证报告-判据矩阵.md` | `08-verification-report-criteria-matrix.md` | pending |
+| 09 | `09-验证报告-文字整形.md` | `09-verification-report-text-shaping.md` | pending |
+| 10 | `10-版本追踪与编译链.md` | `10-version-tracking-and-build-chain.md` | pending |
+| 11 | `11-验证报告-窗口态上屏.md` | `11-verification-report-window-present.md` | pending |
+| 12 | `12-零安装编译链.md` | `12-zero-install-build-chain.md` | pending |
+| 13 | `13-DWARF调试与VM边界.md` | `13-dwarf-debugging-and-vm-boundary.md` | pending |
+| 14 | `14-崩溃现场采集与符号化.md` | `14-crash-site-capture-and-symbolication.md` | pending |
+| 15 | `15-全线程现场与minidump.md` | `15-all-thread-dump-and-minidump.md` | pending |
+| 16 | `16-LLDB交互式调试.md` | `16-lldb-interactive-debugging.md` | pending |
+| 17 | `17-真实窗口全绿上屏.md` | `17-real-window-all-green-present.md` | pending |
+| 18 | `18-验证报告-窗口态性能.md` | `18-verification-report-window-performance.md` | pending |
+| 19 | `19-与zfly对比与增量上屏路线.md` | `19-zfly-comparison-and-incremental-present.md` | pending |
+| 20 | `20-M1静态帧跳过.md` | `20-m1-static-frame-skip.md` | pending |
+| 21 | `21-M2脏矩形局部重绘.md` | `21-m2-dirty-rect-partial-redraw.md` | pending |
+| 22 | `22-M3状态机与PNG导出.md` | `22-m3-state-machine-and-png-export.md` | pending |
+| 23 | `23-D11适配-fence与PNG直通alpha.md` | `23-d11-fence-and-png-straight-alpha.md` | pending |
+| 24 | `24-D11适配-HLSL热重载.md` | `24-d11-hlsl-hot-reload.md` | pending |
+| 25 | `25-崩溃转储接进程序本体.md` | `25-crash-dump-into-app-body.md` | pending |
+| 26 | `26-图集容量实测.md` | `26-atlas-capacity-measured.md` | pending |
+| 27 | `27-ClearType双图集适配.md` | `27-cleartype-dual-atlas.md` | pending |
+| 28 | `28-CPU开销实测.md` | `28-cpu-cost-measured.md` | pending |
+| 29 | `29-上游生态与验收夹具.md` | `29-upstream-ecosystem-and-acceptance-fixtures.md` | pending |
+| 30 | `30-文字极性与底色参数化.md` | `30-text-polarity-and-background-params.md` | pending |
+| 31 | `31-显存账与图集口径.md` | `31-vram-ledger-and-atlas-accounting.md` | pending |
+| 32 | `32-BloodHeroUI实接手册.md` | `32-bloodheroui-integration-guide.md` | pending |
+| 33 | `33-0.0.25迁移实录.md` | `33-v0.0.25-migration-record.md` | pending |
+| 34 | `34-公开镜像发布与脱敏.md` | `34-public-mirror-publish-and-scrubbing.md` | pending |
+| 35 | `35-项目总说明.md` | `35-project-overview.md` | **translated** |
+
+Status values: `translated` (kept in sync), `pending` (not translated yet), `partial` (translated but missing the newest sections).
+
+## 3. Where to start
+
+Read `35-project-overview.md` — it states what the backend is, why it exists, what has been verified, and how to build it. Then `zh-CN/README.md` for the one-page status, or the newer of `27` / `33` if you care about ClearType and the v0.0.25 migration.
+
+## 4. Shared assets
+
+`docs/img/` holds the ClearType A/B crops referenced by `27`; both languages point at the same files. Images are copied byte-for-byte into the public mirror, so any new screenshot must be cropped of personal information before it is committed.
