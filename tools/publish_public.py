@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Publish the private backend repo to the public mirror, with a strict allowlist and scrubbing.
+
+Why a script: the public mirror has to be reproducible. "Sync by hand" is how private
+paths leak. Run it, read the report, then copy the staging tree into the public clone.
+
+Allowlist (nothing else leaves the private repo):
+    src/**, tools/**, verify/** (source only: .c .h .py .ps1 .md), docs/*.md,
+    LICENSE
+
+Not synced on purpose: root README.md / AGENTS.md / .gitignore — the public repo owns its own
+outward-facing versions of those two, and the private copies are internal working rules.
+Never published: ref/ (upstream MIT snapshot, fetch it from upstream instead),
+build/, any binary (.exe/.pdb/.o/.obj/.bgra/.png), commit-message drafts, sessions.
+
+Scrub: absolute local paths, key paths, machine-specific tool locations are replaced by
+stable placeholders, so the public tree builds from any checkout.
+
+Usage:
+    python tools/publish_public.py --out <local-path>
+    python tools/publish_public.py --out <dir> --quiet      # only the summary
+
+Exit codes: 0 ok, 2 nothing matched (allowlist bug), 3 leftover suspicious pattern.
+"""
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+ALLOW_EXACT = {"LICENSE"}
+ALLOW_DIRS = {
+    "src": (".c", ".h"),
+    "tools": (".c", ".h", ".py", ".ps1", ".md"),
+    "verify": (".c", ".h", ".py", ".ps1", ".md"),
+    "docs": (".md",),
+}
+
+# Ordered: longest / most specific first, so a generic rule never eats a specific one.
+SCRUB = [
+    (r"<local-path>", "<repo>"),    (r"<local-path>", "<repo-public>"),
+    (r"<local-path>", "<hero-checkout>"),
+    (r"<local-path>", "<upstream-checkout>"),
+    (r"<local-path>", "<tools>/ari2c"),
+    (r"<local-path>", "<toolchain>/b025"),
+    (r"<local-path>", "<toolchain>/b023"),
+    (r"<local-path>", "<clang-shim>"),
+    (r"<local-path>", "<clang-shim-dir>"),
+    (r"<local-path>", "zig"),
+    (r"<local-path>", "python"),
+    (r"<local-path>", "adb"),
+    (r"<local-path>", "ssh"),
+    (r"<local-path>", "<work>"),
+    # Network + host identity: the jump box address, any private/lan address (including
+    # a "10.x.y.x" written with a literal x), and the local machine name.
+    (r"\b10\.\d{1,3}\.\d{1,3}\.(?:x|\d{1,3})\b", "<pc-ip>"),
+    (r"192\.168\.\d{1,3}\.(?:x|\d{1,3})", "<lan-ip>"),
+    (r"<host>\w*", "<host>"),
+    (r"D:[/\\]keys[/\\][\w./\\-]+", "<ssh-key>"),
+    (r"<local-path>", "<ssh-key-dir>"),
+    # Catch-all last: any remaining local absolute path (incl. C string literals with
+    # doubled backslashes) becomes one stable placeholder.
+    (r"D:(?:\\\\|\\|/)+[^\s\"'<>)|]+", "<local-path>"),
+]
+
+# Anything still looking like a local absolute path or a secret after SCRUB is a hard stop.
+LEFTOVER = [
+    (r"<local-path>", "local-path"),
+    (r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})", "github-token"),
+    (r"\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", "private-ip"),
+    (r"192\.168\.\d{1,3}\.\d{1,3}", "lan-ip"),
+]
+
+
+def tracked():
+    # -z + quotepath=false: git otherwise octal-escapes non-ASCII (Chinese) file names,
+    # which silently drops them from the allowlist.
+    out = subprocess.run(
+        ["git", "-C", REPO, "-c", "core.quotepath=false", "ls-files", "-z"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if out.returncode != 0:
+        sys.exit(f"git ls-files failed: {out.stderr.strip()}")
+    return [l for l in out.stdout.split("\x00") if l]
+
+
+def wanted(path):
+    if path in ALLOW_EXACT:
+        return True
+    parts = path.split("/")
+    if len(parts) < 2:
+        return False
+    top = parts[0]
+    # Evidence crops (rendered text A/B samples) referenced by docs; no capture of a
+    # desktop, no personal data, so they ship with the docs that cite them.
+    if top == "docs" and path.startswith("docs/img/") and path.lower().endswith(".png"):
+        return True
+    if top not in ALLOW_DIRS:
+        return False
+    return os.path.splitext(path)[1].lower() in ALLOW_DIRS[top]
+
+
+def scrub(text):
+    hits = {}
+    for rx, repl in SCRUB:
+        text, n = re.subn(rx, repl, text, flags=re.IGNORECASE if "keys" in rx else 0)
+        if n:
+            hits[rx] = n
+    return text, hits
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args()
+
+    files = [f for f in tracked() if wanted(f)]
+    if not files:
+        sys.exit(2)
+
+    if os.path.isdir(args.out):
+        shutil.rmtree(args.out)
+    os.makedirs(args.out)
+
+    total_scrub = {}
+    written = []
+    copied_binary = []
+    skipped_binary = []
+    for f in files:
+        src = os.path.join(REPO, f.replace("/", os.sep))
+        if not os.path.exists(src):
+            continue
+        raw = open(src, "rb").read()
+        dst = os.path.join(args.out, f.replace("/", os.sep))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if b"\x00" in raw[:4096]:
+            # Binary evidence (docs/img crops). Copy verbatim - never decode and re-encode.
+            if f.startswith("docs/img/") and f.lower().endswith(".png"):
+                open(dst, "wb").write(raw)
+                written.append(f)
+                copied_binary.append(f)
+            else:
+                skipped_binary.append(f)
+            continue
+        text = raw.decode("utf-8", errors="replace")
+        text, hits = scrub(text)
+        for k, v in hits.items():
+            total_scrub[k] = total_scrub.get(k, 0) + v
+        open(dst, "w", encoding="utf-8", newline="\n").write(text)
+        written.append(f)
+
+    leftovers = []
+    for f in written:
+        if f in copied_binary:
+            continue
+        p = os.path.join(args.out, f.replace("/", os.sep))
+        t = open(p, encoding="utf-8").read()
+        for rx, tag in LEFTOVER:
+            for m in re.finditer(rx, t):
+                leftovers.append((f, tag, m.group(0)))
+
+    if not args.quiet:
+        print(f"staged {len(written)} files into {args.out}")
+        if copied_binary:
+            print(f"copied verbatim (images): {len(copied_binary)}")
+        if skipped_binary:
+            print(f"skipped binary: {', '.join(skipped_binary)}")
+        print("scrub hits:")
+        for rx, n in sorted(total_scrub.items(), key=lambda x: -x[1]):
+            print(f"  {n:4d}  {rx}")
+
+    if leftovers:
+        print("LEFTOVERS (do not publish until fixed):", file=sys.stderr)
+        for f, tag, s in leftovers[:40]:
+            print(f"  {tag:12s} {f}: {s}", file=sys.stderr)
+        sys.exit(3)
+
+    print(f"OK: no leftover local paths / ips / tokens in {len(written)} files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

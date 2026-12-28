@@ -2,7 +2,8 @@
 build/
 .zig-local/
 .zig-global/
-tools/
+zig-cache/
+zig-out/
 
 # 二进制
 *.exe
