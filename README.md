@@ -1,45 +1,57 @@
 # blood-d3d11
 
-**Blood 语言 `pkg/ui` 的 D3D11 GPU 后端实现 · 公开镜像仓**
+A **D3D11 rendering backend** for [Blood](https://github.com/anomalyco/blood)'s `pkg/ui`, so the toolkit can run on machines that have no D3D12 driver.
 
-A D3D11 GPU backend for the [Blood](https://github.com/anomalyco/blood) UI package ABI (`pkg/ui`), published as a public mirror.
+This is the public mirror of a private development repo. It is generated, not hand-edited — see [Keeping this mirror honest](#keeping-this-mirror-honest).
 
----
+## Why
 
-## 这个仓库是什么
+Upstream's Windows backend (`pkg/ui/win/d3d12_win.c`) targets D3D12 + DXIL only. On older integrated GPUs there is no D3D12 driver at all, so Windows falls back to WARP — software rasterisation that cannot hold a UI frame budget on a low-end CPU. The contract, however, is already defined: `ui_win.h` declares the `ui_gpu_*` functions, and the host shell does not care which API implements them.
 
-上游 Blood 的 `pkg/ui`（Windows 侧）用一组 C 函数作为后端契约 —— 共 **23 个 `ui_gpu_*`** 函数（创建/销毁、帧提交、纹理与图集上传、读回、PNG 导出、设备丢失恢复等）。上游自带 D3D12 实现；本仓库是同一套 ABI 的 **D3D11 实现**，面向没有 D3D12 的老机器（本项目开发机是 AMD A4-5300 + HD 7480D，只有 D3D11）。
+So this repo does not re-implement a GUI. It implements one interface: the `ui_gpu_*` contract (27 prototypes as of Blood v0.0.25). Window management, input, IME, text shaping and accessibility stay in upstream's code.
 
-形态上刻意保持**单文件 C99**：`pkg/ui/win/d3d11_win.c`，加上少量头文件依赖，可以直接替换上游 `pkg/ui/win/` 里的同名文件使用。
+## What is in here
 
-## 当前状态
+| Path | Contents |
+| --- | --- |
+| `src/win/d3d11_win.c` | the backend: every `ui_gpu_*` entry point, HLSL SM5 pipelines, ClearType companion atlas, fence queries, PNG readback |
+| `src/shaders_sm5.h` | HLSL compiled to SM5 byte arrays (checked in, so a build needs no DXC) |
+| `src/win/ui_win.h` | the contract this backend compiles against |
+| `tools/` | shader generation, the clang→`zig cc` shim, the backend port script, the CPU budget wrapper, this mirror's publisher |
+| `verify/` | ~48 probe programs — every number below was produced by one of them |
+| `docs/` | engineering notes and per-milestone verification reports; index at `docs/README.md` |
 
-| 里程碑 | 内容 | 判据 |
-| --- | --- | --- |
-| M1 | 静态帧整帧跳过（入参与上一帧逐字节相同则不 clear/draw/Present） | 6/6；跳过路径 p50 **10.6 µs**；跳过 120 帧回读与关闭回读逐字节 diff=0 |
-| M2 | 脏矩形局部重绘（scissor + 图元剔除） | 5/5；只改 0.08% 屏时 render p50 **0.152 → 0.035 ms（−77%）**；真窗口 **369/370** 帧走局部 |
-| M3 | 最小化/resize 状态机 + `save_png` + 图集整表重传 | headless 3/3、window 3/3；PNG 像素级外部校验 `diff_px = 0 / 480000` |
+Upstream source snapshots are **not** redistributed here; fetch them from upstream at the commit recorded in `docs/34`.
 
-ABI 覆盖：**23/23 个 `ui_gpu_*` 全部实现**，无缺失。
+## Status (Blood v0.0.25)
 
-## 内容同步状态
+- `blood check` / `blood build` pass against v0.0.25 headers; the migration swapped two files (`d3d11_win.c`, `shaders_sm5.h`) plus two anchors in `pkg/ui/package.blood`.
+- [BloodHeroUI](https://github.com/Porabuild/BloodHeroUI) gallery: **211 scenes × light/dark = 422/422 snapshots**, no size mismatches, **zero structural difference** against the v0.0.23 baseline (`p64 > 10 %`: 0 frames).
+- 245-icon grid: **245/245 cells inked, 0 blanks**, and byte-identical to the v0.0.23 baseline — the icon path never goes through the text layer.
+- Text scenes are *not* byte-identical to v0.0.23, and that is expected: upstream moved text rasterisation to DirectWrite. Using the old hashes as a regression line produces false failures; the criteria used instead are size equality + pixel-difference distribution + zero structural diff.
+- Window-mode ClearType (real `HWND` swapchain → `Present` → DWM): **86.1 %** of inked pixels satisfy R≠B — subpixel colouring survives composition. The same probe with ClearType disabled reports **0.0 %**, so the criterion can actually fail.
 
-**本仓库目录内容尚未迁入**（仓库建立于 2026-12-26）。代码、判据探针与文档将由主开发仓按白名单单向同步过来，规则见 [`AGENTS.md`](AGENTS.md)。
+Exact numbers and the judgement ladder: `docs/33` (v0.0.25 migration), `docs/27` (ClearType dual atlas), `docs/32` (gallery integration), `docs/34` (how this mirror is produced).
 
-## 仓库关系（重要）
+## Building
 
-| 仓库 | 可见性 | 角色 |
-| --- | --- | --- |
-| `blood-ui` | private | 主开发仓 / 试验场：实现、判据、崩溃转储、踩坑复盘 |
-| `blood-d3d11` | **public** | 对外镜像：只放可公开的成品，**只读** |
+You need a Blood toolchain (v0.0.25 or newer) and a C compiler it can invoke. On Windows without MSVC or the Windows SDK, `tools/bloodclang-setup.ps1` installs a small `.exe` shim that forwards the toolchain's `clang.exe` calls to `zig cc`, which carries its own LLVM front end and mingw runtime. Two things bite on old CPUs:
 
-**单向写入**：只有 `blood-ui` 能向本仓库推送内容。本仓库自身、以及任何其它仓库都不作为内容来源 —— 这是安全限制，不是建议。
+- set `BLOOD_CPU=x86-64` — the default `-march=x86-64-v3` assumes AVX2 and dies with `0xc000001d` on pre-Haswell parts;
+- build one target at a time. On a 2-thread machine a single `blood build` already occupies half the CPU; starting a second build or a probe next to it is how you get a hard freeze.
 
-## 上游与许可
+`tools/blood-lowcpu.ps1` wraps a build to stay inside that budget (pins to half the logical CPUs, drops priority to `BelowNormal`).
 
-- 上游：[`anomalyco/blood`](https://github.com/anomalyco/blood)（MIT）。`ref/` 下若出现上游头文件，均为**只读快照**，来源路径与 SHA-256 记录在该目录的 `NOTICE.md` 中。
-- 本项目代码：[MIT](LICENSE)。
+## Keeping this mirror honest
 
-## 兼容性提示（照实录，不是通用承诺）
+`tools/publish_public.py` produces this tree from the private repo:
 
-开发与验证只在以下环境做过：Windows 10/11 + 单 GPU（AMD 核显 HD 7480D，UMA 768 MB）+ Blood 0.0.23 工具链。已知的硬约束写在文档里（例如：交换链只接受 `B8G8R8A8_UNORM` + `STRETCH` + `FLIP_DISCARD`；实际只有 1 个后缓冲；sRGB 视图必须建在 TYPELESS 资源上）。换到别的硬件上这些约束未必成立。
+- an **allowlist** decides what may leave (`src/`, `tools/`, `verify/` sources, `docs/*.md`, `docs/img/**/*.png`, `LICENSE`) — reference snapshots, build output and binaries are excluded by construction;
+- local absolute paths, toolchain locations, SSH key paths, private addresses and the machine name are replaced by stable placeholders;
+- the run **fails** (exit 3) if anything still looks like a local path, a private IP or a token, so a leak cannot be committed by accident.
+
+The mirror is refreshed by running that script and committing the result. Content never flows the other way; changes belong in the private repo, and this one must not be edited in place.
+
+## License
+
+MIT — see `LICENSE`. Upstream Blood is MIT as well; files that originate there keep their original terms and are attributed in this repo's docs.
