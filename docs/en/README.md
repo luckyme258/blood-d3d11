@@ -38,9 +38,9 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 20 | `20-M1静态帧跳过.md` | `20-m1-static-frame-skip.md` | **translated** |
 | 21 | `21-M2脏矩形局部重绘.md` | `21-m2-dirty-rect-partial-redraw.md` | **translated** |
 | 22 | `22-M3状态机与PNG导出.md` | `22-m3-state-machine-and-png-export.md` | **translated** |
-| 23 | `23-D11适配-fence与PNG直通alpha.md` | `23-d11-fence-and-png-straight-alpha.md` | pending |
-| 24 | `24-D11适配-HLSL热重载.md` | `24-d11-hlsl-hot-reload.md` | pending |
-| 25 | `25-崩溃转储接进程序本体.md` | `25-crash-dump-into-app-body.md` | pending |
+| 23 | `23-D11适配-fence与PNG直通alpha.md` | `23-d11-fence-and-png-straight-alpha.md` | **translated** |
+| 24 | `24-D11适配-HLSL热重载.md` | `24-d11-hlsl-hot-reload.md` | **translated** |
+| 25 | `25-崩溃转储接进程序本体.md` | `25-crash-dump-into-app-body.md` | **translated** |
 | 26 | `26-图集容量实测.md` | `26-atlas-capacity-measured.md` | **translated** |
 | 27 | `27-ClearType双图集适配.md` | `27-cleartype-dual-atlas.md` | **translated** |
 | 28 | `28-CPU开销实测.md` | `28-cpu-cost-measured.md` | **translated** |
@@ -68,7 +68,7 @@ The performance evidence reads as one thread too: `05` (headless end-to-end 7.90
 
 The debugging chain is a fifth set and reads in order: `13` (DWARF is really produced, and the VM engine is only a test validator), `14` (crash JSON plus offline symbolisation: 208 KB + 229 KB, no PDB), `15` (a minidump gives every thread, shallow stacks and why a full unwind cannot run offline), `16` (LLDB 150 MB as the consumer of that DWARF: breakpoints, stepping, variables, full unwind). `14` and `15` deploy anywhere; `16` is a dev-box tool.
 
-The incremental-present line is the sixth set and also reads in order: `20` (whole static frames skipped: 8.6 µs per skip, zero submits, and the trap that zig's `memcmp` is a scalar byte loop), `21` (scissor dirty rectangles: 77.0% less render for a 0.08%-of-screen change, 369/370 windowed frames partial with a byte-identical final readback), `22` (the `need_full` state machine for resize/minimise/occlusion plus a pure-CPU PNG encoder that decodes back to 480,000 identical pixels). `19` is the roadmap these three close out and is not translated yet; `23` / `24` / `25` continue the line and are still pending.
+The incremental-present line is the sixth set and also reads in order: `20` (whole static frames skipped: 8.6 µs per skip, zero submits, and the trap that zig's `memcmp` is a scalar byte loop), `21` (scissor dirty rectangles: 77.0% less render for a 0.08%-of-screen change, 369/370 windowed frames partial with a byte-identical final readback), `22` (the `need_full` state machine for resize/minimise/occlusion plus a pure-CPU PNG encoder that decodes back to 480,000 identical pixels). `19` is the roadmap these three close out and is not translated yet; `23` (frame-boundary fence plus straight-alpha PNG export), `24` (HLSL hot reload over the three interfaces) and `25` (the crash dump wired into the program body itself) continue the line and are already translated.
 
 ## 4. Shared assets
 
