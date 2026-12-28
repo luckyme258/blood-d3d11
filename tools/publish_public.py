@@ -16,8 +16,9 @@ Never published: ref/ (upstream MIT snapshot, fetch it from upstream instead),
 build/, any binary (.exe/.pdb/.o/.obj/.bgra/.png), commit-message drafts, sessions.
 Also never published: PRIVATE_ONLY documents — internal strategy that is ours to hold and
 nobody else's to read (currently docs/zh-CN/07-*, the upstream-issue submission strategy).
-Their rows in the two doc indexes are rewritten to "private only" so the public index
-never points at a file that is not there (see PUBLIC_EDITS).
+They are matched by exact file name, not by chapter number, so a future chapter may take
+07 again and ship normally. Their rows in the two doc indexes are rewritten to an empty
+slot so the public index never points at a file that is not there (see PUBLIC_EDITS).
 
 Scrub: absolute local paths, key paths, machine-specific tool locations are replaced by
 stable placeholders, so the public tree builds from any checkout.
@@ -45,26 +46,28 @@ ALLOW_DIRS = {
     "docs": (".md",),
 }
 
-# Documents that stay in the private repo. Prefix match so the Chinese original and any
-# future English translation of the same chapter are both excluded.
-PRIVATE_ONLY = (
-    "docs/zh-CN/07-",  # upstream-issue submission strategy: internal communication line
-    "docs/en/07-",
-)
+# Documents that stay in the private repo: internal communication lines that are ours to
+# hold. Matched by exact file name, NOT by chapter number: the number is a stable cross-language
+# key and is not reserved (docs/zh-CN/README.md: "新读者从这里进去，不用顺着编号读"), so a
+# future document may take 07 again and must ship normally.
+PRIVATE_ONLY = {
+    "docs/zh-CN/07-上游issue提交策略.md",   # upstream-issue submission strategy
+    "docs/en/07-upstream-issue-strategy.md",  # its translation, if ever written
+}
 
-# After scrubbing, two index files still list the private chapters. Rewrite those rows so a
-# public reader sees "private only" instead of a link to a missing file.
+# After scrubbing, the two doc indexes still list the private chapter. Rewrite that row so a
+# public reader sees a reserved slot instead of a link to a file that is not there.
 PUBLIC_EDITS = {
     "docs/zh-CN/README.md": [
         (
             "| 07 | `07-上游issue提交策略.md` | 要不要提 D3D11、怎么提、gate 与草稿骨架 |",
-            "| 07 | （私有，不镜像） | 上游 issue 的提交策略属内部沟通口径，只在私有仓维护 |",
+            "| 07 | （空号，暂不发布） | 原篇属内部沟通口径，只在私有仓；07 号不占位，留给后续公开文档 |",
         ),
     ],
     "docs/en/README.md": [
         (
             "| 07 | `07-上游issue提交策略.md` | `07-upstream-issue-strategy.md` | pending |",
-            "| 07 | `07-上游issue提交策略.md` | — | private only (not mirrored) |",
+            "| 07 | — | — | slot free: the original is private-only, 07 is kept for a later public chapter |",
         ),
     ],
 }
@@ -122,9 +125,8 @@ def tracked():
 def wanted(path):
     if path in ALLOW_EXACT:
         return True
-    for pref in PRIVATE_ONLY:
-        if path.startswith(pref):
-            return False
+    if path in PRIVATE_ONLY:
+        return False
     parts = path.split("/")
     if len(parts) < 2:
         return False
@@ -154,6 +156,7 @@ def main():
     args = ap.parse_args()
 
     files = [f for f in tracked() if wanted(f)]
+    private_hits = sorted(f for f in tracked() if f in PRIVATE_ONLY)
     if not files:
         sys.exit(2)
 
@@ -215,8 +218,8 @@ def main():
         print("scrub hits:")
         for rx, n in sorted(total_scrub.items(), key=lambda x: -x[1]):
             print(f"  {n:4d}  {rx}")
-        if PRIVATE_ONLY:
-            print(f"private-only chapters excluded: {len(PRIVATE_ONLY)} prefix(es)")
+        if private_hits:
+            print(f"private-only, not published: {', '.join(private_hits)}")
         print(f"index rewrites applied: {edit_hits}")
 
     if edit_missed:
