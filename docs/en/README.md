@@ -21,7 +21,7 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 03 | `03-后端接口清单.md` | `03-backend-interface-list.md` | **translated** |
 | 04 | `04-验证报告-swapchain.md` | `04-verification-report-swapchain.md` | **translated** |
 | 05 | `05-验证报告-后端冒烟与性能.md` | `05-verification-report-backend-smoke-and-performance.md` | **translated** |
-| 06 | `06-社区与性能情报.md` | `06-community-and-performance-intel.md` | pending |
+| 06 | `06-社区与性能情报.md` | `06-community-and-performance-intel.md` | **translated** |
 | 07 | — | — | slot free: the original is private-only, 07 is kept for a later public chapter |
 | 08 | `08-验证报告-判据矩阵.md` | `08-verification-report-criteria-matrix.md` | **translated** |
 | 09 | `09-验证报告-文字整形.md` | `09-verification-report-text-shaping.md` | **translated** |
@@ -44,10 +44,10 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 26 | `26-图集容量实测.md` | `26-atlas-capacity-measured.md` | **translated** |
 | 27 | `27-ClearType双图集适配.md` | `27-cleartype-dual-atlas.md` | **translated** |
 | 28 | `28-CPU开销实测.md` | `28-cpu-cost-measured.md` | **translated** |
-| 29 | `29-上游生态与验收夹具.md` | `29-upstream-ecosystem-and-acceptance-fixtures.md` | pending |
-| 30 | `30-文字极性与底色参数化.md` | `30-text-polarity-and-background-params.md` | pending |
+| 29 | `29-上游生态与验收夹具.md` | `29-upstream-ecosystem-and-acceptance-fixtures.md` | **translated** |
+| 30 | `30-文字极性与底色参数化.md` | `30-text-polarity-and-background-params.md` | **translated** |
 | 31 | `31-显存账与图集口径.md` | `31-vram-ledger-and-atlas-accounting.md` | **translated** |
-| 32 | `32-BloodHeroUI实接手册.md` | `32-bloodheroui-integration-guide.md` | pending |
+| 32 | `32-BloodHeroUI实接手册.md` | `32-bloodheroui-integration-guide.md` | **translated** |
 | 33 | `33-0.0.25迁移实录.md` | `33-v0.0.25-migration-record.md` | **translated** |
 | 34 | `34-公开镜像发布与脱敏.md` | `34-public-mirror-publish-and-scrubbing.md` | **translated** |
 | 35 | `35-项目总说明.md` | `35-project-overview.md` | **translated** |
@@ -68,7 +68,7 @@ The performance evidence reads as one thread too: `05` (headless end-to-end 7.90
 
 The debugging chain is a fifth set and reads in order: `13` (DWARF is really produced, and the VM engine is only a test validator), `14` (crash JSON plus offline symbolisation: 208 KB + 229 KB, no PDB), `15` (a minidump gives every thread, shallow stacks and why a full unwind cannot run offline), `16` (LLDB 150 MB as the consumer of that DWARF: breakpoints, stepping, variables, full unwind). `14` and `15` deploy anywhere; `16` is a dev-box tool.
 
-The incremental-present line is the sixth set and also reads in order: `20` (whole static frames skipped: 8.6 µs per skip, zero submits, and the trap that zig's `memcmp` is a scalar byte loop), `21` (scissor dirty rectangles: 77.0% less render for a 0.08%-of-screen change, 369/370 windowed frames partial with a byte-identical final readback), `22` (the `need_full` state machine for resize/minimise/occlusion plus a pure-CPU PNG encoder that decodes back to 480,000 identical pixels). `19` is the roadmap these three close out (the zfly comparison, the three missing pieces and the M1→M3 plan, now translated); `23` (frame-boundary fence plus straight-alpha PNG export), `24` (HLSL hot reload over the three interfaces) and `25` (the crash dump wired into the program body itself) continue the line and are already translated.
+The incremental-present line is the sixth set and also reads in order: `20` (whole static frames skipped: 8.6 µs per skip, zero submits, and the trap that zig's `memcmp` is a scalar byte loop), `21` (scissor dirty rectangles: 77.0% less render for a 0.08%-of-screen change, 369/370 windowed frames partial with a byte-identical final readback), `22` (the `need_full` state machine for resize/minimise/occlusion plus a pure-CPU PNG encoder that decodes back to 480,000 identical pixels). `19` is the roadmap these three close out (the zfly comparison, the three missing pieces and the M1→M3 plan, now translated); `23` (frame-boundary fence plus straight-alpha PNG export), `24` (HLSL hot reload over the three interfaces) and `25` (the crash dump wired into the program body itself) continue the line and are already translated. The text pipeline closes with `30` (text polarity and background colour: bit layout, P13/P17/P18/P19) and `31`; `06` (community and performance intel) and `29` (upstream ecosystem and acceptance fixtures) are the background for why the port is judged against upstream at all, and `32` is the manual for pointing BloodHeroUI's `ui` at this tree. With those four, every note except `07` now has an English translation.
 
 ## 4. Shared assets
 
