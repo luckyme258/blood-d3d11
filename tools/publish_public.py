@@ -14,6 +14,10 @@ Not synced on purpose: root README.md / AGENTS.md / .gitignore — the public re
 outward-facing versions of those two, and the private copies are internal working rules.
 Never published: ref/ (upstream MIT snapshot, fetch it from upstream instead),
 build/, any binary (.exe/.pdb/.o/.obj/.bgra/.png), commit-message drafts, sessions.
+Also never published: PRIVATE_ONLY documents — internal strategy that is ours to hold and
+nobody else's to read (currently docs/zh-CN/07-*, the upstream-issue submission strategy).
+Their rows in the two doc indexes are rewritten to "private only" so the public index
+never points at a file that is not there (see PUBLIC_EDITS).
 
 Scrub: absolute local paths, key paths, machine-specific tool locations are replaced by
 stable placeholders, so the public tree builds from any checkout.
@@ -39,6 +43,30 @@ ALLOW_DIRS = {
     "tools": (".c", ".h", ".py", ".ps1", ".md"),
     "verify": (".c", ".h", ".py", ".ps1", ".md"),
     "docs": (".md",),
+}
+
+# Documents that stay in the private repo. Prefix match so the Chinese original and any
+# future English translation of the same chapter are both excluded.
+PRIVATE_ONLY = (
+    "docs/zh-CN/07-",  # upstream-issue submission strategy: internal communication line
+    "docs/en/07-",
+)
+
+# After scrubbing, two index files still list the private chapters. Rewrite those rows so a
+# public reader sees "private only" instead of a link to a missing file.
+PUBLIC_EDITS = {
+    "docs/zh-CN/README.md": [
+        (
+            "| 07 | `07-上游issue提交策略.md` | 要不要提 D3D11、怎么提、gate 与草稿骨架 |",
+            "| 07 | （私有，不镜像） | 上游 issue 的提交策略属内部沟通口径，只在私有仓维护 |",
+        ),
+    ],
+    "docs/en/README.md": [
+        (
+            "| 07 | `07-上游issue提交策略.md` | `07-upstream-issue-strategy.md` | pending |",
+            "| 07 | `07-上游issue提交策略.md` | — | private only (not mirrored) |",
+        ),
+    ],
 }
 
 # Ordered: longest / most specific first, so a generic rule never eats a specific one.
@@ -94,6 +122,9 @@ def tracked():
 def wanted(path):
     if path in ALLOW_EXACT:
         return True
+    for pref in PRIVATE_ONLY:
+        if path.startswith(pref):
+            return False
     parts = path.split("/")
     if len(parts) < 2:
         return False
@@ -134,6 +165,8 @@ def main():
     written = []
     copied_binary = []
     skipped_binary = []
+    edit_hits = 0
+    edit_missed = []
     for f in files:
         src = os.path.join(REPO, f.replace("/", os.sep))
         if not os.path.exists(src):
@@ -152,6 +185,12 @@ def main():
             continue
         text = raw.decode("utf-8", errors="replace")
         text, hits = scrub(text)
+        for old, new in PUBLIC_EDITS.get(f, ()):
+            if old in text:
+                text = text.replace(old, new, 1)
+                edit_hits += 1
+            else:
+                edit_missed.append(f)
         for k, v in hits.items():
             total_scrub[k] = total_scrub.get(k, 0) + v
         open(dst, "w", encoding="utf-8", newline="\n").write(text)
@@ -176,6 +215,16 @@ def main():
         print("scrub hits:")
         for rx, n in sorted(total_scrub.items(), key=lambda x: -x[1]):
             print(f"  {n:4d}  {rx}")
+        if PRIVATE_ONLY:
+            print(f"private-only chapters excluded: {len(PRIVATE_ONLY)} prefix(es)")
+        print(f"index rewrites applied: {edit_hits}")
+
+    if edit_missed:
+        print(
+            "WARNING: index rewrite anchor not found (public index may point at a "
+            f"private chapter): {', '.join(sorted(set(edit_missed)))}",
+            file=sys.stderr,
+        )
 
     if leftovers:
         print("LEFTOVERS (do not publish until fixed):", file=sys.stderr)

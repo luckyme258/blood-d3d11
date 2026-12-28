@@ -22,7 +22,7 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 04 | `04-验证报告-swapchain.md` | `04-verification-report-swapchain.md` | pending |
 | 05 | `05-验证报告-后端冒烟与性能.md` | `05-verification-report-backend-smoke-and-performance.md` | pending |
 | 06 | `06-社区与性能情报.md` | `06-community-and-performance-intel.md` | pending |
-| 07 | `07-上游issue提交策略.md` | `07-upstream-issue-strategy.md` | pending |
+| 07 | `07-上游issue提交策略.md` | — | private only (not mirrored) |
 | 08 | `08-验证报告-判据矩阵.md` | `08-verification-report-criteria-matrix.md` | **translated** |
 | 09 | `09-验证报告-文字整形.md` | `09-verification-report-text-shaping.md` | pending |
 | 10 | `10-版本追踪与编译链.md` | `10-version-tracking-and-build-chain.md` | pending |
