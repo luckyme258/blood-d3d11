@@ -15,15 +15,15 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | ID | 中文（权威） | English | Status |
 | --- | --- | --- | --- |
 | — | `zh-CN/README.md` | `en/README.md` (this file) | index only |
-| 00 | `00-核心需求.md` | `00-core-requirements.md` | pending |
-| 01 | `01-验证报告.md` | `01-verification-report.md` | pending |
-| 02 | `02-验证报告-headless.md` | `02-verification-report-headless.md` | pending |
+| 00 | `00-核心需求.md` | `00-core-requirements.md` | **translated** |
+| 01 | `01-验证报告.md` | `01-verification-report.md` | **translated** |
+| 02 | `02-验证报告-headless.md` | `02-verification-report-headless.md` | **translated** |
 | 03 | `03-后端接口清单.md` | `03-backend-interface-list.md` | pending |
 | 04 | `04-验证报告-swapchain.md` | `04-verification-report-swapchain.md` | pending |
 | 05 | `05-验证报告-后端冒烟与性能.md` | `05-verification-report-backend-smoke-and-performance.md` | pending |
 | 06 | `06-社区与性能情报.md` | `06-community-and-performance-intel.md` | pending |
 | 07 | `07-上游issue提交策略.md` | `07-upstream-issue-strategy.md` | pending |
-| 08 | `08-验证报告-判据矩阵.md` | `08-verification-report-criteria-matrix.md` | pending |
+| 08 | `08-验证报告-判据矩阵.md` | `08-verification-report-criteria-matrix.md` | **translated** |
 | 09 | `09-验证报告-文字整形.md` | `09-verification-report-text-shaping.md` | pending |
 | 10 | `10-版本追踪与编译链.md` | `10-version-tracking-and-build-chain.md` | pending |
 | 11 | `11-验证报告-窗口态上屏.md` | `11-verification-report-window-present.md` | pending |
@@ -59,6 +59,8 @@ Status values: `translated` (kept in sync), `pending` (not translated yet), `par
 Read `35-project-overview.md` — it states what the backend is, why it exists, what has been verified, and how to build it. Then `zh-CN/README.md` for the one-page status, or the newer of `27` / `33` if you care about ClearType and the v0.0.25 migration.
 
 Three of them form one evidence chain and are best read as a set: `26` (how many glyphs fit in the atlas), `27` (the ClearType dual-atlas port), `31` (how much VRAM that actually costs) — the capacity, pixel and memory numbers are used to justify each other. `28` is separate: it explains why a build on a 2-core box must never be run in parallel with anything else.
+
+The reader's entry point is a different set: `00` (what the project is for and how it is judged), `01` (A1: the shaders compile to SM 5.0), `02` (A2/A3: headless end-to-end plus 5.2 ms per frame at 1366×768), `08` (A6: the five-path criteria matrix 5/5, including the two criteria that were initially wrong and the sRGB conclusion). Read those four before any of the measurement notes above.
 
 ## 4. Shared assets
 
