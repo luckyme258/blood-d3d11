@@ -20,20 +20,20 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 02 | `02-验证报告-headless.md` | `02-verification-report-headless.md` | **translated** |
 | 03 | `03-后端接口清单.md` | `03-backend-interface-list.md` | **translated** |
 | 04 | `04-验证报告-swapchain.md` | `04-verification-report-swapchain.md` | pending |
-| 05 | `05-验证报告-后端冒烟与性能.md` | `05-verification-report-backend-smoke-and-performance.md` | pending |
+| 05 | `05-验证报告-后端冒烟与性能.md` | `05-verification-report-backend-smoke-and-performance.md` | **translated** |
 | 06 | `06-社区与性能情报.md` | `06-community-and-performance-intel.md` | pending |
 | 07 | — | — | slot free: the original is private-only, 07 is kept for a later public chapter |
 | 08 | `08-验证报告-判据矩阵.md` | `08-verification-report-criteria-matrix.md` | **translated** |
-| 09 | `09-验证报告-文字整形.md` | `09-verification-report-text-shaping.md` | pending |
+| 09 | `09-验证报告-文字整形.md` | `09-verification-report-text-shaping.md` | **translated** |
 | 10 | `10-版本追踪与编译链.md` | `10-version-tracking-and-build-chain.md` | **translated** |
-| 11 | `11-验证报告-窗口态上屏.md` | `11-verification-report-window-present.md` | pending |
+| 11 | `11-验证报告-窗口态上屏.md` | `11-verification-report-window-present.md` | **translated** |
 | 12 | `12-零安装编译链.md` | `12-zero-install-build-chain.md` | **translated** |
 | 13 | `13-DWARF调试与VM边界.md` | `13-dwarf-debugging-and-vm-boundary.md` | pending |
 | 14 | `14-崩溃现场采集与符号化.md` | `14-crash-site-capture-and-symbolication.md` | pending |
 | 15 | `15-全线程现场与minidump.md` | `15-all-thread-dump-and-minidump.md` | pending |
 | 16 | `16-LLDB交互式调试.md` | `16-lldb-interactive-debugging.md` | pending |
 | 17 | `17-真实窗口全绿上屏.md` | `17-real-window-all-green-present.md` | pending |
-| 18 | `18-验证报告-窗口态性能.md` | `18-verification-report-window-performance.md` | pending |
+| 18 | `18-验证报告-窗口态性能.md` | `18-verification-report-window-performance.md` | **translated** |
 | 19 | `19-与zfly对比与增量上屏路线.md` | `19-zfly-comparison-and-incremental-present.md` | pending |
 | 20 | `20-M1静态帧跳过.md` | `20-m1-static-frame-skip.md` | pending |
 | 21 | `21-M2脏矩形局部重绘.md` | `21-m2-dirty-rect-partial-redraw.md` | pending |
@@ -63,6 +63,8 @@ Three of them form one evidence chain and are best read as a set: `26` (how many
 The reader's entry point is a different set: `00` (what the project is for and how it is judged), `01` (A1: the shaders compile to SM 5.0), `02` (A2/A3: headless end-to-end plus 5.2 ms per frame at 1366×768), `08` (A6: the five-path criteria matrix 5/5, including the two criteria that were initially wrong and the sRGB conclusion). Read those four before any of the measurement notes above.
 
 A fourth set is for people who want to port or rebuild the thing rather than read about it: `03` (the 23 `ui_gpu_*` → D3D11 mapping, the three traps that are known to blow up, and the corrected A3 conclusion), `10` (which upstream version this targets and what the ABI did not change), `12` (how the build chain runs with no LLVM and no Windows SDK installed), and `34` (how this public mirror is generated and scrubbed). They are mechanics, not measurements — read them when you are about to build, port or publish.
+
+The performance evidence reads as one thread too: `05` (headless end-to-end 7.90 ms/frame and the five D3D11 traps), `18` (the same scene windowed, vsync-locked at 60.5 fps, GPU 8.3 ms of a 16.67 ms budget), `09` (the glyph path, 8/8 with self-consistent numbers) and `11` (windowed present, 7/7, including the single-back-buffer finding). Read `11` and `18` together: §5 of `11` was later voided by §5 of `18`.
 
 ## 4. Shared assets
 
