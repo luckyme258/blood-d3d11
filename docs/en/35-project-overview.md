@@ -69,4 +69,5 @@ The replacement criterion is read three ways at once: identical dimensions + pix
 - Just want the conclusion: this page plus the one-page status in `zh-CN/README.md`.
 - Want to re-check a number: follow the number in parentheses; each document records the command and its output at the time.
 - Want to change code: `03` (interface list) → `10` (versions and build chain) → `33` (v0.0.25 migration) → `32` (component-library integration).
+- Another repo adopting this backend for a desktop app: `36` (routes, build constraints, verification ladder, failure attribution, agent checklist).
 - Reading Chinese: `../zh-CN/35-项目总说明.md` is the authoritative original; translation status is tracked in `README.md`.
