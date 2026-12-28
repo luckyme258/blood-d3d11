@@ -41,12 +41,12 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 23 | `23-D11适配-fence与PNG直通alpha.md` | `23-d11-fence-and-png-straight-alpha.md` | pending |
 | 24 | `24-D11适配-HLSL热重载.md` | `24-d11-hlsl-hot-reload.md` | pending |
 | 25 | `25-崩溃转储接进程序本体.md` | `25-crash-dump-into-app-body.md` | pending |
-| 26 | `26-图集容量实测.md` | `26-atlas-capacity-measured.md` | pending |
+| 26 | `26-图集容量实测.md` | `26-atlas-capacity-measured.md` | **translated** |
 | 27 | `27-ClearType双图集适配.md` | `27-cleartype-dual-atlas.md` | **translated** |
-| 28 | `28-CPU开销实测.md` | `28-cpu-cost-measured.md` | pending |
+| 28 | `28-CPU开销实测.md` | `28-cpu-cost-measured.md` | **translated** |
 | 29 | `29-上游生态与验收夹具.md` | `29-upstream-ecosystem-and-acceptance-fixtures.md` | pending |
 | 30 | `30-文字极性与底色参数化.md` | `30-text-polarity-and-background-params.md` | pending |
-| 31 | `31-显存账与图集口径.md` | `31-vram-ledger-and-atlas-accounting.md` | pending |
+| 31 | `31-显存账与图集口径.md` | `31-vram-ledger-and-atlas-accounting.md` | **translated** |
 | 32 | `32-BloodHeroUI实接手册.md` | `32-bloodheroui-integration-guide.md` | pending |
 | 33 | `33-0.0.25迁移实录.md` | `33-v0.0.25-migration-record.md` | **translated** |
 | 34 | `34-公开镜像发布与脱敏.md` | `34-public-mirror-publish-and-scrubbing.md` | pending |
@@ -57,6 +57,8 @@ Status values: `translated` (kept in sync), `pending` (not translated yet), `par
 ## 3. Where to start
 
 Read `35-project-overview.md` — it states what the backend is, why it exists, what has been verified, and how to build it. Then `zh-CN/README.md` for the one-page status, or the newer of `27` / `33` if you care about ClearType and the v0.0.25 migration.
+
+Three of them form one evidence chain and are best read as a set: `26` (how many glyphs fit in the atlas), `27` (the ClearType dual-atlas port), `31` (how much VRAM that actually costs) — the capacity, pixel and memory numbers are used to justify each other. `28` is separate: it explains why a build on a 2-core box must never be run in parallel with anything else.
 
 ## 4. Shared assets
 
