@@ -28,10 +28,10 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 10 | `10-版本追踪与编译链.md` | `10-version-tracking-and-build-chain.md` | **translated** |
 | 11 | `11-验证报告-窗口态上屏.md` | `11-verification-report-window-present.md` | **translated** |
 | 12 | `12-零安装编译链.md` | `12-zero-install-build-chain.md` | **translated** |
-| 13 | `13-DWARF调试与VM边界.md` | `13-dwarf-debugging-and-vm-boundary.md` | pending |
-| 14 | `14-崩溃现场采集与符号化.md` | `14-crash-site-capture-and-symbolication.md` | pending |
-| 15 | `15-全线程现场与minidump.md` | `15-all-thread-dump-and-minidump.md` | pending |
-| 16 | `16-LLDB交互式调试.md` | `16-lldb-interactive-debugging.md` | pending |
+| 13 | `13-DWARF调试与VM边界.md` | `13-dwarf-debugging-and-vm-boundary.md` | **translated** |
+| 14 | `14-崩溃现场采集与符号化.md` | `14-crash-site-capture-and-symbolication.md` | **translated** |
+| 15 | `15-全线程现场与minidump.md` | `15-all-thread-dump-and-minidump.md` | **translated** |
+| 16 | `16-LLDB交互式调试.md` | `16-lldb-interactive-debugging.md` | **translated** |
 | 17 | `17-真实窗口全绿上屏.md` | `17-real-window-all-green-present.md` | pending |
 | 18 | `18-验证报告-窗口态性能.md` | `18-verification-report-window-performance.md` | **translated** |
 | 19 | `19-与zfly对比与增量上屏路线.md` | `19-zfly-comparison-and-incremental-present.md` | pending |
@@ -65,6 +65,8 @@ The reader's entry point is a different set: `00` (what the project is for and h
 A fourth set is for people who want to port or rebuild the thing rather than read about it: `03` (the 23 `ui_gpu_*` → D3D11 mapping, the three traps that are known to blow up, and the corrected A3 conclusion), `10` (which upstream version this targets and what the ABI did not change), `12` (how the build chain runs with no LLVM and no Windows SDK installed), and `34` (how this public mirror is generated and scrubbed). They are mechanics, not measurements — read them when you are about to build, port or publish.
 
 The performance evidence reads as one thread too: `05` (headless end-to-end 7.90 ms/frame and the five D3D11 traps), `18` (the same scene windowed, vsync-locked at 60.5 fps, GPU 8.3 ms of a 16.67 ms budget), `09` (the glyph path, 8/8 with self-consistent numbers) and `11` (windowed present, 7/7, including the single-back-buffer finding). Read `11` and `18` together: §5 of `11` was later voided by §5 of `18`.
+
+The debugging chain is a fifth set and reads in order: `13` (DWARF is really produced, and the VM engine is only a test validator), `14` (crash JSON plus offline symbolisation: 208 KB + 229 KB, no PDB), `15` (a minidump gives every thread, shallow stacks and why a full unwind cannot run offline), `16` (LLDB 150 MB as the consumer of that DWARF: breakpoints, stepping, variables, full unwind). `14` and `15` deploy anywhere; `16` is a dev-box tool.
 
 ## 4. Shared assets
 
