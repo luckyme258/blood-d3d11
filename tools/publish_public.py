@@ -27,6 +27,9 @@ Usage:
     python tools/publish_public.py --out <local-path>
     python tools/publish_public.py --out <dir> --quiet      # only the summary
 
+Note: PRIVATE_ONLY documents are never translated either — the en index marks
+chapter 07 as private-only rather than pending, so no future batch picks it up.
+
 Exit codes: 0 ok, 2 nothing matched (allowlist bug), 3 leftover suspicious pattern.
 """
 import argparse
@@ -66,7 +69,7 @@ PUBLIC_EDITS = {
     ],
     "docs/en/README.md": [
         (
-            "| 07 | `07-上游issue提交策略.md` | `07-upstream-issue-strategy.md` | pending |",
+            "| 07 | `07-上游issue提交策略.md` | — | private-only |",
             "| 07 | — | — | slot free: the original is private-only, 07 is kept for a later public chapter |",
         ),
     ],

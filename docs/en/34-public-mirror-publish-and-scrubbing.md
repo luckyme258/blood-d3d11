@@ -84,7 +84,7 @@ The allowlist works "by directory", so by construction it cannot stop "one parti
 | Chapter | Reason |
 | --- | --- |
 | `docs/zh-CN/07-上游issue提交策略.md` | when to file an upstream issue, what wording to use, the gate and the draft skeleton are an internal communication line; public readers do not need it, and it should not set the tone on our behalf |
-| `docs/en/07-upstream-issue-strategy.md` | the translation name of the previous entry (if ever written); equally not published |
+| `docs/en/07-upstream-issue-strategy.md` | the translation name of the previous entry — **decided not to translate**: private-only chapters produce no translation, and `docs/en/README.md` marks that row `private-only` rather than `pending`, so no later translation batch picks it up |
 
 **Matched by exact file name, not by chapter-number prefix** — and that is deliberate. The number is only a stable cross-language key (`docs/README.md`: "the number prefix is a stable cross-language key"), not a reading order: `docs/zh-CN/README.md` opens with "a new reader enters from here and does not read in number order", and the §2.3 table is literally `10、12、06、07` out of order. Since the number is not reserved, chapter 07 can perfectly well be taken over by a new public document later; if we excluded by the `07-` prefix, that new document would be silently blocked and the report would not say which one. The report now prints each excluded file name (`private-only, not published: …`), so what the exact match matched is what is excluded.
 
