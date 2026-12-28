@@ -18,16 +18,16 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 00 | `00-核心需求.md` | `00-core-requirements.md` | **translated** |
 | 01 | `01-验证报告.md` | `01-verification-report.md` | **translated** |
 | 02 | `02-验证报告-headless.md` | `02-verification-report-headless.md` | **translated** |
-| 03 | `03-后端接口清单.md` | `03-backend-interface-list.md` | pending |
+| 03 | `03-后端接口清单.md` | `03-backend-interface-list.md` | **translated** |
 | 04 | `04-验证报告-swapchain.md` | `04-verification-report-swapchain.md` | pending |
 | 05 | `05-验证报告-后端冒烟与性能.md` | `05-verification-report-backend-smoke-and-performance.md` | pending |
 | 06 | `06-社区与性能情报.md` | `06-community-and-performance-intel.md` | pending |
 | 07 | — | — | slot free: the original is private-only, 07 is kept for a later public chapter |
 | 08 | `08-验证报告-判据矩阵.md` | `08-verification-report-criteria-matrix.md` | **translated** |
 | 09 | `09-验证报告-文字整形.md` | `09-verification-report-text-shaping.md` | pending |
-| 10 | `10-版本追踪与编译链.md` | `10-version-tracking-and-build-chain.md` | pending |
+| 10 | `10-版本追踪与编译链.md` | `10-version-tracking-and-build-chain.md` | **translated** |
 | 11 | `11-验证报告-窗口态上屏.md` | `11-verification-report-window-present.md` | pending |
-| 12 | `12-零安装编译链.md` | `12-zero-install-build-chain.md` | pending |
+| 12 | `12-零安装编译链.md` | `12-zero-install-build-chain.md` | **translated** |
 | 13 | `13-DWARF调试与VM边界.md` | `13-dwarf-debugging-and-vm-boundary.md` | pending |
 | 14 | `14-崩溃现场采集与符号化.md` | `14-crash-site-capture-and-symbolication.md` | pending |
 | 15 | `15-全线程现场与minidump.md` | `15-all-thread-dump-and-minidump.md` | pending |
@@ -49,7 +49,7 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 31 | `31-显存账与图集口径.md` | `31-vram-ledger-and-atlas-accounting.md` | **translated** |
 | 32 | `32-BloodHeroUI实接手册.md` | `32-bloodheroui-integration-guide.md` | pending |
 | 33 | `33-0.0.25迁移实录.md` | `33-v0.0.25-migration-record.md` | **translated** |
-| 34 | `34-公开镜像发布与脱敏.md` | `34-public-mirror-publish-and-scrubbing.md` | pending |
+| 34 | `34-公开镜像发布与脱敏.md` | `34-public-mirror-publish-and-scrubbing.md` | **translated** |
 | 35 | `35-项目总说明.md` | `35-project-overview.md` | **translated** |
 
 Status values: `translated` (kept in sync), `pending` (not translated yet), `partial` (translated but missing the newest sections).
@@ -61,6 +61,8 @@ Read `35-project-overview.md` — it states what the backend is, why it exists, 
 Three of them form one evidence chain and are best read as a set: `26` (how many glyphs fit in the atlas), `27` (the ClearType dual-atlas port), `31` (how much VRAM that actually costs) — the capacity, pixel and memory numbers are used to justify each other. `28` is separate: it explains why a build on a 2-core box must never be run in parallel with anything else.
 
 The reader's entry point is a different set: `00` (what the project is for and how it is judged), `01` (A1: the shaders compile to SM 5.0), `02` (A2/A3: headless end-to-end plus 5.2 ms per frame at 1366×768), `08` (A6: the five-path criteria matrix 5/5, including the two criteria that were initially wrong and the sRGB conclusion). Read those four before any of the measurement notes above.
+
+A fourth set is for people who want to port or rebuild the thing rather than read about it: `03` (the 23 `ui_gpu_*` → D3D11 mapping, the three traps that are known to blow up, and the corrected A3 conclusion), `10` (which upstream version this targets and what the ABI did not change), `12` (how the build chain runs with no LLVM and no Windows SDK installed), and `34` (how this public mirror is generated and scrubbed). They are mechanics, not measurements — read them when you are about to build, port or publish.
 
 ## 4. Shared assets
 
