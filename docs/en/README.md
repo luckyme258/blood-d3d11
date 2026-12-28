@@ -42,13 +42,13 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 24 | `24-D11适配-HLSL热重载.md` | `24-d11-hlsl-hot-reload.md` | pending |
 | 25 | `25-崩溃转储接进程序本体.md` | `25-crash-dump-into-app-body.md` | pending |
 | 26 | `26-图集容量实测.md` | `26-atlas-capacity-measured.md` | pending |
-| 27 | `27-ClearType双图集适配.md` | `27-cleartype-dual-atlas.md` | pending |
+| 27 | `27-ClearType双图集适配.md` | `27-cleartype-dual-atlas.md` | **translated** |
 | 28 | `28-CPU开销实测.md` | `28-cpu-cost-measured.md` | pending |
 | 29 | `29-上游生态与验收夹具.md` | `29-upstream-ecosystem-and-acceptance-fixtures.md` | pending |
 | 30 | `30-文字极性与底色参数化.md` | `30-text-polarity-and-background-params.md` | pending |
 | 31 | `31-显存账与图集口径.md` | `31-vram-ledger-and-atlas-accounting.md` | pending |
 | 32 | `32-BloodHeroUI实接手册.md` | `32-bloodheroui-integration-guide.md` | pending |
-| 33 | `33-0.0.25迁移实录.md` | `33-v0.0.25-migration-record.md` | pending |
+| 33 | `33-0.0.25迁移实录.md` | `33-v0.0.25-migration-record.md` | **translated** |
 | 34 | `34-公开镜像发布与脱敏.md` | `34-public-mirror-publish-and-scrubbing.md` | pending |
 | 35 | `35-项目总说明.md` | `35-project-overview.md` | **translated** |
 
