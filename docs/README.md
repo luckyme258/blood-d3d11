@@ -5,7 +5,7 @@
 ```
 docs/
   README.md      ← 本文件：语言政策与目录约定（双语，只写一次）
-  zh-CN/         ← 中文，**权威源**（39 篇）
+  zh-CN/         ← 中文，**权威源**（40 篇）
   en/            ← 英文，由 zh-CN 翻译而来（进度见 en/README.md）
   img/           ← 双语共用的证据图（ClearType A/B 裁剪图）
 ```
