@@ -53,6 +53,7 @@ The numeric prefix is the cross-language primary key: document `33` is `33-*` in
 | 35 | `35-项目总说明.md` | `35-project-overview.md` | **translated** |
 | 36 | `36-外部仓接入与阅读指南.md` | `36-external-consumer-guide.md` | **translated** |
 | 37 | — | — | slot free: the original is private-only, 37 is kept for a later public chapter |
+| 38 | `38-第三方D3D11后端对照-aikhe-blood.md` | `38-third-party-d3d11-backend-comparison.md` | **translated** |
 
 Status values: `translated` (kept in sync), `pending` (not translated yet), `partial` (translated but missing the newest sections), `private-only` (deliberately never translated and never shipped: the Chinese original is internal communication and stays in the private repo; see `34` §7).
 
